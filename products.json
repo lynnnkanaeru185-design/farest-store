@@ -1,0 +1,72 @@
+{
+  "am": {
+    "name": "AM",
+    "price": "Rp 5.000",
+    "description": "Aplikasi Modifikasi"
+  },
+  "dm ganda": {
+    "name": "DM Ganda",
+    "price": "Rp 10.000",
+    "description": "Dual Messenger"
+  },
+  "dm ml": {
+    "name": "DM ML",
+    "price": "Rp 15.000",
+    "description": "Diamond Mobile Legends"
+  },
+  "ibis paint": {
+    "name": "Ibis Paint",
+    "price": "Rp 20.000",
+    "description": "Aplikasi Drawing Premium"
+  },
+  "iqiyi": {
+    "name": "IQIYI",
+    "price": "Rp 25.000",
+    "description": "Streaming Premium"
+  },
+  "meitu": {
+    "name": "Meitu",
+    "price": "Rp 10.000",
+    "description": "Aplikasi Edit Foto Premium"
+  },
+  "melolo": {
+    "name": "Melolo",
+    "price": "Rp 15.000",
+    "description": "Aplikasi Streaming"
+  },
+  "netflix": {
+    "name": "Netflix",
+    "price": "Rp 35.000",
+    "description": "Streaming Premium 1 Bulan"
+  },
+  "pay": {
+    "name": "Pay",
+    "price": "Rp 5.000",
+    "description": "Aplikasi Payment"
+  },
+  "picsart": {
+    "name": "PicsArt",
+    "price": "Rp 20.000",
+    "description": "Aplikasi Edit Foto Premium"
+  },
+  "remini": {
+    "name": "Remini",
+    "price": "Rp 15.000",
+    "description": "Aplikasi Enhance Foto"
+  },
+  "roblox": {
+    "name": "Roblox",
+    "price": "Rp 30.000",
+    "description": "Game Premium"
+  },
+  "wink": {
+    "name": "Wink",
+    "price": "Rp 10.000",
+    "description": "Aplikasi Edit Video"
+  },
+  "winkit": {
+    "name": "Winkit",
+    "price": "Rp 15.000",
+    "description": "Aplikasi Edit Video Premium"
+  }
+}
