@@ -4,12 +4,13 @@
   "description": "WhatsApp bot for FOREST STORE group",
   "main": "bot.js",
   "scripts": {
-    "start": "node bot.js"
+    "start": "node bot.js",
+    "test": "jest --verbose --coverage"
   },
   "dependencies": {
     "@whiskeysockets/baileys": "^6.6.0",
-    "qrcode-terminal": "^0.12.0",
-    "pino": "^8.16.1"
+    "pino": "^8.16.1",
+    "qrcode-terminal": "^0.12.0"
   },
   "keywords": [
     "whatsapp",
@@ -17,5 +18,8 @@
     "store"
   ],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^30.4.2"
+  }
 }
