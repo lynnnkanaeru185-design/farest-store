@@ -4,6 +4,16 @@ const qrcode = require('qrcode-terminal');
 const fs = require('fs');
 const config = require('./config.json');
 const products = require('./products.json');
+const {
+    extractMessageText,
+    buildListMessage,
+    buildPayMessage,
+    buildProductMessage,
+    buildWelcomeMessage,
+    findProduct,
+    isFromConfiguredGroup,
+    parseSenderNumber,
+} = require('./helpers');
 
 const logger = pino({ level: 'silent' });
 
@@ -51,14 +61,14 @@ async function startBot() {
 
             // Get sender phone number for tagging
             const senderJid = msg.key.participant || remoteJid;
-            const senderNumber = senderJid.split('@')[0];
+            const senderNumber = parseSenderNumber(senderJid);
 
             // Handle new group members (welcome message)
             if (messageContent.protocolMessage?.type === 0) {
                 const newMemberJid = messageContent.protocolMessage.key.participant;
                 if (newMemberJid) {
-                    const newMemberNumber = newMemberJid.split('@')[0];
-                    const welcomeMessage = `hi selamat datang di 𝐅𝐀𝐑𝐄𝐒𝐓 𝐒𝐓𝐎𝐑𝐄 🛒 @${newMemberNumber} jika ingin mengetahui semua produk kami ketik "list"`;
+                    const newMemberNumber = parseSenderNumber(newMemberJid);
+                    const welcomeMessage = buildWelcomeMessage(newMemberNumber);
                     
                     await sock.sendMessage(remoteJid, {
                         text: welcomeMessage,
@@ -69,17 +79,12 @@ async function startBot() {
             }
 
             // Only process messages from the configured group
-            if (!config.groupId || remoteJid !== config.groupId) {
+            if (!isFromConfiguredGroup(remoteJid, config.groupId)) {
                 continue;
             }
 
             // Get message text
-            let text = '';
-            if (messageContent.conversation) {
-                text = messageContent.conversation;
-            } else if (messageContent.extendedTextMessage?.text) {
-                text = messageContent.extendedTextMessage.text;
-            }
+            let text = extractMessageText(messageContent);
 
             if (!text || fromMe) continue;
 
@@ -87,22 +92,7 @@ async function startBot() {
 
             // Handle "list" command
             if (text === 'list') {
-                const productList = Object.keys(products).map(p => `┃ ◦ ${p}`).join('\n');
-                const listMessage = `╭─ ⚡ ─╮
-𝐅𝐀𝐑𝐄𝐒𝐓 𝐒𝐓𝐎𝐑𝐄
-╰─ 🛒 ─╯
-minimal • elegant • trusted
-
-╭━━━━━━━━━━━━━━━━╮
-${productList}
-╰━━━━━━━━━━━━━━━━╯
-
-┌〔 📌 notes 〕
-│ ✦ all trx send ke grup
-│ ✦ ketik "pay" untuk pembayaran
-└────────────────
-
-　"quiet service, trusted process."`;
+                const listMessage = buildListMessage(products);
 
                 await sock.sendMessage(remoteJid, {
                     text: listMessage,
@@ -111,21 +101,7 @@ ${productList}
             }
             // Handle "pay" command
             else if (text === 'pay') {
-                const payMessage = `╭─ ⚡ ─╮
-│ 𝐅𝐀𝐑𝐄𝐒𝐓 𝐒𝐓𝐎𝐑𝐄
-╰─ 🛒 ─╯
-
-╭──────────────╮
-│ ✦ ALL E-WALLET
-│ ✦ ${config.paymentNumber}
-╰──────────────╯
-
-┌〔 ⚡ trusted store 〕
-│ safe transaction
-│ premium service
-└────────────────
-sorry gada qr guys huhu T _ T
-"quiet service, trusted process."`;
+                const payMessage = buildPayMessage(config.paymentNumber);
 
                 await sock.sendMessage(remoteJid, {
                     text: payMessage,
@@ -134,24 +110,9 @@ sorry gada qr guys huhu T _ T
             }
             // Handle product inquiries
             else {
-                const productKey = Object.keys(products).find(key => key.toLowerCase() === text);
-                if (productKey) {
-                    const product = products[productKey];
-                    const productMessage = `╭─ ⚡ ─╮
-│ 𝐅𝐀𝐑𝐄𝐒𝐓 𝐒𝐓𝐎𝐑𝐄
-╰─ 🛒 ─╯
-
-╭──────────────╮
-│ ✦ ${product.name}
-│ ✦ ${product.price}
-│ ✦ ${product.description}
-╰──────────────╯
-
-┌〔 📌 order 〕
-│ ketik "pay" untuk pembayaran
-└────────────────
-
-"quiet service, trusted process."`;
+                const result = findProduct(text, products);
+                if (result) {
+                    const productMessage = buildProductMessage(result.product);
 
                     await sock.sendMessage(remoteJid, {
                         text: productMessage,
