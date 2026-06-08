@@ -35,17 +35,21 @@ WhatsApp bot otomatis untuk grup 𝐅𝐀𝐑𝐄𝐒𝐓 𝐒𝐓𝐎𝐑𝐄 �
 npm install
 ```
 
-3. Edit file `config.json` dan masukkan Group ID WhatsApp:
+3. Copy `.env.example` ke `.env` dan isi konfigurasi:
 
-```json
-{
-  "groupName": "𝐅𝐀𝐑𝐄𝐒𝐓 𝐒𝐓𝐎𝐑𝐄 🛒",
-  "groupId": "6285730531240-1234567890@g.us",
-  "botName": "Farest Bot",
-  "ownerNumber": "6285730531240",
-  "paymentNumber": "085730531240"
-}
+```bash
+cp .env.example .env
 ```
+
+```env
+GROUP_NAME="𝐅𝐀𝐑𝐄𝐒𝐓 𝐒𝐓𝐎𝐑𝐄 🛒"
+GROUP_ID="6285730531240-1234567890@g.us"
+BOT_NAME="Farest Bot"
+OWNER_NUMBER="6285730531240"
+PAYMENT_NUMBER="085730531240"
+```
+
+> **Catatan:** Jangan commit file `.env` ke repository. File `.env` sudah ada di `.gitignore`.
 
 ## Cara Mendapatkan Group ID
 
